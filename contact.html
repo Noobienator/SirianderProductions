@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Siriander Productions</title>
+    <link rel="icon" type="image/x-icon" href="SirianderProductionsFavicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0c0b;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 52px;
+            height: 80px;
+            background: rgba(13,12,11,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .nav-contact {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 4px;
+            padding: 13px 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.18s;
+            letter-spacing: 0.01em;
+        }
+
+            .nav-contact:hover {
+                background: rgba(255,255,255,0.2);
+            }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        /* ── PAGE CONTENT ── */
+        .page-wrap {
+            padding-top: 80px; /* clear fixed nav */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-section {
+            flex: 1;
+            padding: 100px 52px;
+            max-width: 760px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.28);
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.72;
+            margin-bottom: 56px;
+        }
+
+        /* ── EMAIL LIST ── */
+        .contact-emails {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .email-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.28);
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .email-address {
+            font-size: 16px;
+            font-weight: 400;
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.16s;
+        }
+
+            .email-address:hover {
+                color: rgba(255,255,255,0.6);
+            }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 28px 52px;
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.18);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a class="nav-logo" href="index.html">
+                <img src="TempLogo.png" class="nav-logo-icon" alt="Logo">
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="nav-contact">Link</button>
+            <button class="nav-contact">Link</button>
+            <a href="about.html" class="nav-contact">Studio</a>
+            <a href="contact.html" class="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="contact-section">
+            <p class="section-label">Get in touch</p>
+            <h1 class="section-title">Contact</h1>
+            <p class="section-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+
+            <div class="contact-emails">
+                <div class="email-row">
+                    <span class="email-label">General</span>
+                    <a href="mailto:placeholder@gmail.com" class="email-address">placeholder@gmail.com</a>
+                </div>
+                <div class="email-row">
+                    <span class="email-label">Personal</span>
+                    <a href="mailto:adriansiriander@gmail.com" class="email-address">adriansiriander@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>© 2026 Siriander Productions AB</footer>
+    </div>
+
+</body>
+</html>

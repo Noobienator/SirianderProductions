@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siriander Productions</title>
+    <link rel="icon" type="image/x-icon" href="SirianderProductionsFavicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0c0b;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Video background */
+        .video-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+            .video-bg video {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                opacity: 0;
+                transition: opacity 1s ease;
+            }
+
+                .video-bg video.active {
+                    opacity: 1;
+                }
+
+        /* Overlay — heavier on the left so text is readable */
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.15) 100%), linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 40%);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 52px;
+            height: 80px;
+            background: rgba(13,12,11,0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Swap this <img> for your actual logo file */
+        .nav-logo-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .nav-logo-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .nav-logo-sub {
+            font-size: 11px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .nav-contact {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 4px;
+            padding: 13px 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.18s;
+            letter-spacing: 0.01em;
+        }
+
+            .nav-contact:hover {
+                background: rgba(255,255,255,0.2);
+            }
+
+        /* Right-side nav group */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        /* ── HERO CONTENT ── */
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 52px;
+            padding-top: 80px; /* clear the fixed nav */
+        }
+
+        .hero-title {
+            font-size: clamp(52px, 7.5vw, 96px);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -2px;
+            color: #fff;
+            margin-bottom: 26px;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.72;
+            max-width: 400px;
+            margin-bottom: 50px;
+        }
+
+        /* Scroll down button */
+        .scroll-btn {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 0.01em;
+            transition: background 0.18s;
+        }
+
+            .scroll-btn:hover {
+                background: rgba(255,255,255,0.2);
+            }
+
+        /* ── PORTFOLIO SECTION ── */
+        #portfolio {
+            background: #0d0c0b;
+            min-height: 100vh;
+            padding: 110px 52px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.28);
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: #fff;
+            margin-bottom: 64px;
+        }
+
+        /* Placeholder grid — replace these divs with your actual portfolio items */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .portfolio-placeholder {
+            aspect-ratio: 16/10;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 28px 52px;
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.18);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 22px;
+            }
+
+            .hero-content {
+                padding: 0 22px;
+                padding-top: 80px;
+            }
+
+            #portfolio, #contact {
+                padding: 72px 22px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 24px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero" id="hero">
+
+        <!-- Video background — videos injected by JS from the VIDEOS array -->
+        <div class="video-bg" id="video-bg"></div>
+
+        <!-- Gradient overlay -->
+        <div class="video-overlay"></div>
+
+        <!-- Nav -->
+        <nav>
+            <div class="nav-left">
+                <!-- Logo — replace SVG with: <img src="logo.png" class="nav-logo-icon" alt="Logo"> -->
+                <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    <img src="TempLogo.png" class="nav-logo-icon" alt="Logo">
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-contact">Link</button>
+                <button class="nav-contact">Link</button>
+                <a href="about.html" class="nav-contact">Studio</a>
+                <a href="contact.html" class="nav-contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero text -->
+        <div class="hero-content">
+            <h1 class="hero-title">Title text<br>goes here.</h1>
+            <p class="hero-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+            <button class="scroll-btn" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+                View our work
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="opacity:0.7">
+                    <path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ══ PORTFOLIO ══ -->
+    <section id="portfolio">
+        <p class="section-label">Work</p>
+        <h2 class="section-title">Our Work</h2>
+        <div class="portfolio-grid">
+            <!-- Replace these placeholders with your actual portfolio items -->
+            <div class="portfolio-placeholder"></div>
+            <div class="portfolio-placeholder"></div>
+            <div class="portfolio-placeholder"></div>
+        </div>
+    </section>
+
+    <footer>© 2026 Siriander Productions AB</footer>
+
+    <script>
+        // ── VIDEO BACKGROUND ──
+        // Add your .mp4 filenames here. Cycles through them in order.
+        const VIDEOS = [
+            'DungeonTrain.mp4',
+        ];
+
+        // How many seconds each clip plays before switching to the next
+        const CLIP_DURATION = 8;
+
+        (function () {
+            const bg = document.getElementById('video-bg');
+            if (!VIDEOS.length) return; // no videos — solid dark background shows
+
+            const els = VIDEOS.map(src => {
+                const v = document.createElement('video');
+                v.src = src;
+                v.muted = true;
+                v.playsInline = true;
+                v.preload = 'auto';
+                v.loop = true; // loops each clip until the timer switches it
+                bg.appendChild(v);
+                return v;
+            });
+
+            let current = 0;
+
+            function play(i) {
+                els.forEach(e => e.classList.remove('active'));
+                els[i].currentTime = 0;
+                els[i].play().catch(() => { });
+                els[i].classList.add('active');
+            }
+
+            if (VIDEOS.length > 1) {
+                setInterval(() => {
+                    current = (current + 1) % els.length;
+                    play(current);
+                }, CLIP_DURATION * 1000);
+            }
+
+            play(0);
+        })();
+    </script>
+
+</body>
+</html>
