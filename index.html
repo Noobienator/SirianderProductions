@@ -15,11 +15,12 @@
 
         html {
             scroll-behavior: smooth;
+            font-size: clamp(13px, 1vw, 16px);
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #0d0c0b;
+            background: #0f0f0d;
             color: #fff;
             overflow-x: hidden;
         }
@@ -37,6 +38,7 @@
             position: absolute;
             inset: 0;
             z-index: 0;
+            will-change: transform;
         }
 
             .video-bg video {
@@ -71,26 +73,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 52px;
-            height: 80px;
-            background: rgba(13,12,11,0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 3.25rem;
+            height: 4.5rem;
+            background: #1c1b1a;
         }
 
         .nav-logo {
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 0.8125rem;
             text-decoration: none;
             cursor: pointer;
         }
 
         /* Swap this <img> for your actual logo file */
         .nav-logo-icon {
-            width: 48px;
-            height: 48px;
+            height: 7rem;
+            width: auto;
             flex-shrink: 0;
         }
 
@@ -101,7 +100,7 @@
         }
 
         .nav-logo-name {
-            font-size: 17px;
+            font-size: 1.0625rem;
             font-weight: 700;
             color: #fff;
             letter-spacing: 0.06em;
@@ -109,7 +108,7 @@
         }
 
         .nav-logo-sub {
-            font-size: 11px;
+            font-size: 0.6875rem;
             font-weight: 400;
             color: rgba(255,255,255,0.45);
             letter-spacing: 0.14em;
@@ -117,30 +116,111 @@
         }
 
         .nav-contact {
+            text-transform: uppercase;
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 1.0625rem;
             font-weight: 500;
-            color: #fff;
-            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.65);
+            background: none;
             border: none;
-            border-radius: 4px;
-            padding: 13px 30px;
+            padding: 0.25rem 0;
             cursor: pointer;
             text-decoration: none;
-            transition: background 0.18s;
+            transition: color 0.18s;
             letter-spacing: 0.01em;
+            position: relative;
         }
 
-            .nav-contact:hover {
-                background: rgba(255,255,255,0.2);
+            .nav-contact::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: #fff;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.25s ease;
             }
+
+            .nav-contact:hover {
+                color: #fff;
+            }
+
+                .nav-contact:hover::after {
+                    transform: scaleX(1);
+                }
+
+            .nav-contact.nav-active {
+                color: #fff;
+            }
+
+                .nav-contact.nav-active::after {
+                    transform: scaleX(1);
+                }
 
         /* Right-side nav group */
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 2.25rem;
         }
+
+        /* ── BURGER ── */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+            .burger span {
+                display: block;
+                width: 1.5rem;
+                height: 2px;
+                background: #fff;
+                border-radius: 2px;
+                transition: transform 0.28s ease, opacity 0.28s ease;
+            }
+
+            .burger.open span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .burger.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger.open span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        /* ── MOBILE NAV DROPDOWN ── */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 4.5rem;
+            left: 0;
+            right: 0;
+            background: #1c1b1a;
+            flex-direction: column;
+            padding: 1.5rem 1.375rem;
+            gap: 1.75rem;
+            z-index: 99;
+        }
+
+            .mobile-nav.open {
+                display: flex;
+            }
+
+            .mobile-nav .nav-contact {
+                font-size: 1.125rem;
+            }
 
         .nav-left {
             display: flex;
@@ -155,26 +235,27 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 0 52px;
-            padding-top: 80px; /* clear the fixed nav */
+            padding: 0 3.25rem;
+            padding-top: 4.5rem; /* clear the fixed nav */
         }
 
         .hero-title {
-            font-size: clamp(52px, 7.5vw, 96px);
+            font-size: clamp(3.25rem, 7.5vw, 6rem);
             font-weight: 800;
             line-height: 1.0;
-            letter-spacing: -2px;
+            letter-spacing: -0.125rem;
+            text-transform: uppercase;
             color: #fff;
-            margin-bottom: 26px;
+            margin-bottom: 1.625rem;
         }
 
         .hero-sub {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 300;
             color: rgba(255,255,255,0.55);
             line-height: 1.72;
-            max-width: 400px;
-            margin-bottom: 50px;
+            max-width: 25rem;
+            margin-bottom: 3.125rem;
         }
 
         /* Scroll down button */
@@ -182,14 +263,15 @@
             display: inline-flex;
             align-items: center;
             align-self: flex-start;
-            gap: 8px;
+            gap: 0.5rem;
             background: rgba(255,255,255,0.1);
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            padding: 14px 32px;
-            font-size: 15px;
+            padding: 0.875rem 2rem;
+            font-size: 0.9375rem;
             font-weight: 500;
+            text-transform: uppercase;
             color: #fff;
             letter-spacing: 0.01em;
             transition: background 0.18s;
@@ -201,62 +283,71 @@
 
         /* ── PORTFOLIO SECTION ── */
         #portfolio {
-            background: #0d0c0b;
+            background: #0f0f0d;
             min-height: 100vh;
-            padding: 110px 52px;
+            padding: 6.875rem 3.25rem;
         }
 
         .section-label {
-            font-size: 11px;
+            font-size: 0.6875rem;
             font-weight: 600;
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: rgba(255,255,255,0.28);
-            margin-bottom: 18px;
+            margin-bottom: 1.125rem;
         }
 
         .section-title {
-            font-size: clamp(32px, 4vw, 54px);
+            text-transform: uppercase;
+            font-size: clamp(2rem, 4vw, 3.375rem);
             font-weight: 700;
             letter-spacing: -0.8px;
             color: #fff;
-            margin-bottom: 64px;
+            margin-bottom: 4rem;
         }
 
         /* Placeholder grid — replace these divs with your actual portfolio items */
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 1.25rem;
         }
 
         .portfolio-placeholder {
             aspect-ratio: 16/10;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 6px;
         }
 
         footer {
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 28px 52px;
-            font-size: 12.5px;
+            text-transform: uppercase;
+            background: #1c1b1a;
+            padding: 1.75rem 3.25rem;
+            font-size: 0.78rem;
             color: rgba(255,255,255,0.18);
         }
 
         /* ── RESPONSIVE ── */
         @media (max-width: 768px) {
             nav {
-                padding: 0 22px;
+                padding: 0 1.375rem;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
             }
 
             .hero-content {
-                padding: 0 22px;
-                padding-top: 80px;
+                padding: 0 1.375rem;
+                padding-top: 5rem;
             }
 
             #portfolio, #contact {
-                padding: 72px 22px;
+                padding: 4.5rem 1.375rem;
             }
 
             .portfolio-grid {
@@ -264,7 +355,7 @@
             }
 
             footer {
-                padding: 24px 22px;
+                padding: 1.5rem 1.375rem;
             }
         }
     </style>
@@ -289,12 +380,20 @@
                 </div>
             </div>
             <div class="nav-right">
-                <button class="nav-contact">Link</button>
-                <button class="nav-contact">Link</button>
-                <a href="about.html" class="nav-contact">Studio</a>
+                <button class="nav-contact nav-active" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+                <a href="about.html" class="nav-contact">About</a>
                 <a href="contact.html" class="nav-contact">Contact</a>
             </div>
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
+
+        <div class="mobile-nav" id="mobile-nav">
+            <button class="nav-contact nav-active" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+            <a href="about.html" class="nav-contact">About</a>
+            <a href="contact.html" class="nav-contact">Contact</a>
+        </div>
 
         <!-- Hero text -->
         <div class="hero-content">
@@ -312,7 +411,6 @@
 
     <!-- ══ PORTFOLIO ══ -->
     <section id="portfolio">
-        <p class="section-label">Work</p>
         <h2 class="section-title">Our Work</h2>
         <div class="portfolio-grid">
             <!-- Replace these placeholders with your actual portfolio items -->
@@ -325,6 +423,34 @@
     <footer>© 2026 Siriander Productions AB</footer>
 
     <script>
+        // ── BURGER MENU ──
+        (function () {
+            const burger = document.getElementById('burger');
+            const mobileNav = document.getElementById('mobile-nav');
+            burger.addEventListener('click', function () {
+                burger.classList.toggle('open');
+                mobileNav.classList.toggle('open');
+            });
+            // Close menu when a link is tapped
+            mobileNav.querySelectorAll('.nav-contact').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    burger.classList.remove('open');
+                    mobileNav.classList.remove('open');
+                });
+            });
+        })();
+
+        // ── NAV + PARALLAX ──
+        (function () {
+            const videoBg = document.getElementById('video-bg');
+
+            function onScroll() {
+                videoBg.style.transform = `translateY(${window.scrollY * 0.5}px)`;
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+        })();
+
         // ── VIDEO BACKGROUND ──
         // Add your .mp4 filenames here. Cycles through them in order.
         const VIDEOS = [
@@ -350,6 +476,7 @@
             });
 
             let current = 0;
+            let timer = null;
 
             function play(i) {
                 els.forEach(e => e.classList.remove('active'));
@@ -358,14 +485,29 @@
                 els[i].classList.add('active');
             }
 
-            if (VIDEOS.length > 1) {
-                setInterval(() => {
-                    current = (current + 1) % els.length;
-                    play(current);
-                }, CLIP_DURATION * 1000);
+            function startTimer() {
+                clearInterval(timer);
+                if (VIDEOS.length > 1) {
+                    timer = setInterval(() => {
+                        current = (current + 1) % els.length;
+                        play(current);
+                    }, CLIP_DURATION * 1000);
+                }
             }
 
+            // Pause when tab is hidden, resume cleanly when it comes back
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    els[current].pause();
+                    clearInterval(timer);
+                } else {
+                    els[current].play().catch(() => { });
+                    startTimer();
+                }
+            });
+
             play(0);
+            startTimer();
         })();
     </script>
 

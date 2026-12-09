@@ -15,11 +15,12 @@
 
         html {
             scroll-behavior: smooth;
+            font-size: clamp(13px, 1vw, 16px);
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #0d0c0b;
+            background: #0f0f0d;
             color: #fff;
             overflow-x: hidden;
         }
@@ -34,12 +35,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 52px;
-            height: 80px;
-            background: rgba(13,12,11,0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 3.25rem;
+            height: 4.5rem;
+            background: #1c1b1a;
         }
 
         .nav-logo {
@@ -50,34 +48,131 @@
         }
 
         .nav-logo-icon {
-            width: 48px;
-            height: 48px;
+            height: 7rem;
+            width: auto;
             flex-shrink: 0;
         }
 
         .nav-contact {
+            text-transform: uppercase;
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 1.0625rem;
             font-weight: 500;
-            color: #fff;
-            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.65);
+            background: none;
             border: none;
-            border-radius: 4px;
-            padding: 13px 30px;
+            padding: 0.25rem 0;
             cursor: pointer;
             text-decoration: none;
-            transition: background 0.18s;
+            transition: color 0.18s;
             letter-spacing: 0.01em;
+            position: relative;
         }
 
-            .nav-contact:hover {
-                background: rgba(255,255,255,0.2);
+            .nav-contact::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: #fff;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.25s ease;
             }
+
+            .nav-contact:hover {
+                color: #fff;
+            }
+
+                .nav-contact:hover::after {
+                    transform: scaleX(1);
+                }
+
+            .nav-contact.nav-active {
+                color: #fff;
+            }
+
+                .nav-contact.nav-active::after {
+                    transform: scaleX(1);
+                }
 
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 2.25rem;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+            .burger span {
+                display: block;
+                width: 1.5rem;
+                height: 2px;
+                background: #fff;
+                border-radius: 2px;
+                transition: transform 0.28s ease, opacity 0.28s ease;
+            }
+
+            .burger.open span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .burger.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger.open span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 4.5rem;
+            left: 0;
+            right: 0;
+            background: #1c1b1a;
+            flex-direction: column;
+            padding: 1.5rem 1.375rem;
+            gap: 1.75rem;
+            z-index: 99;
+        }
+
+            .mobile-nav.open {
+                display: flex;
+            }
+
+            .mobile-nav .nav-contact {
+                font-size: 1.125rem;
+            }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 1.375rem;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            footer {
+                padding: 1.5rem 1.375rem;
+            }
         }
 
         .nav-left {
@@ -87,7 +182,7 @@
 
         /* ── PAGE CONTENT ── */
         .page-wrap {
-            padding-top: 80px; /* clear fixed nav */
+            padding-top: 4.5rem; /* clear fixed nav */
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -95,33 +190,34 @@
 
         .contact-section {
             flex: 1;
-            padding: 100px 52px;
-            max-width: 760px;
+            padding: 6.25rem 3.25rem;
+            max-width: 47.5rem;
         }
 
         .section-label {
-            font-size: 11px;
+            font-size: 0.8125rem;
             font-weight: 600;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: rgba(255,255,255,0.28);
-            margin-bottom: 18px;
+            color: rgba(255,255,255,0.32);
+            margin-bottom: 0.875rem;
         }
 
         .section-title {
-            font-size: clamp(32px, 4vw, 54px);
+            text-transform: uppercase;
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
             font-weight: 700;
             letter-spacing: -0.8px;
             color: #fff;
-            margin-bottom: 16px;
+            margin-bottom: 1rem;
         }
 
         .section-sub {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 300;
             color: rgba(255,255,255,0.45);
             line-height: 1.72;
-            margin-bottom: 56px;
+            margin-bottom: 3.5rem;
         }
 
         /* ── EMAIL LIST ── */
@@ -129,29 +225,27 @@
             display: flex;
             flex-direction: column;
             gap: 0;
-            border-top: 1px solid rgba(255,255,255,0.07);
         }
 
         .email-row {
             display: flex;
             align-items: center;
-            gap: 32px;
-            padding: 22px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
+            gap: 2rem;
+            padding: 1.375rem 0;
         }
 
         .email-label {
-            font-size: 11px;
+            font-size: 0.6875rem;
             font-weight: 600;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: rgba(255,255,255,0.28);
-            width: 80px;
+            width: 5rem;
             flex-shrink: 0;
         }
 
         .email-address {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 400;
             color: #fff;
             text-decoration: none;
@@ -164,9 +258,10 @@
 
         /* ── FOOTER ── */
         footer {
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 28px 52px;
-            font-size: 12.5px;
+            text-transform: uppercase;
+            background: #1c1b1a;
+            padding: 1.75rem 3.25rem;
+            font-size: 0.78rem;
             color: rgba(255,255,255,0.18);
         }
     </style>
@@ -180,12 +275,20 @@
             </a>
         </div>
         <div class="nav-right">
-            <button class="nav-contact">Link</button>
-            <button class="nav-contact">Link</button>
-            <a href="about.html" class="nav-contact">Studio</a>
-            <a href="contact.html" class="nav-contact">Contact</a>
+            <a href="index.html" class="nav-contact">Home</a>
+            <a href="about.html" class="nav-contact">About</a>
+            <a href="contact.html" class="nav-contact nav-active">Contact</a>
         </div>
+        <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-contact">Home</a>
+        <a href="about.html" class="nav-contact">About</a>
+        <a href="contact.html" class="nav-contact nav-active">Contact</a>
+    </div>
 
     <div class="page-wrap">
         <div class="contact-section">
@@ -208,5 +311,21 @@
         <footer>© 2026 Siriander Productions AB</footer>
     </div>
 
+    <script>
+        (function () {
+            const burger = document.getElementById('burger');
+            const mobileNav = document.getElementById('mobile-nav');
+            burger.addEventListener('click', function () {
+                burger.classList.toggle('open');
+                mobileNav.classList.toggle('open');
+            });
+            mobileNav.querySelectorAll('.nav-contact').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    burger.classList.remove('open');
+                    mobileNav.classList.remove('open');
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
